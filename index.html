@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regístrate a la Familia Activa lo Natural</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f4f9ef 0%, #e8f3e0 40%, #f7f2eb 100%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 5 Q45 20 30 35 Q15 20 30 5Z' fill='%2374b87a' opacity='0.07'/%3E%3Cpath d='M10 30 Q25 15 40 30 Q25 45 10 30Z' fill='%23a8c87a' opacity='0.05'/%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      padding: 30px 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 44px 40px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(74,92,58,0.15), 0 4px 16px rgba(74,92,58,0.08);
+      border: 1px solid rgba(200,221,184,0.5);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 120px; height: 120px;
+      background: linear-gradient(225deg, rgba(168,200,122,0.2) 0%, transparent 70%);
+      border-bottom-left-radius: 100%;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 80px; height: 80px;
+      background: linear-gradient(45deg, rgba(139,107,72,0.08) 0%, transparent 70%);
+    }
+
+    /* HEADER */
+    .header { text-align: center; margin-bottom: 32px; }
+
+    .leaf-icon {
+      font-size: 42px;
+      display: inline-block;
+      margin-bottom: 8px;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50%       { transform: rotate(3deg); }
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700;
+      color: #3d6b30; line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-style: italic;
+      color: #7a9e4e; margin-bottom: 12px;
+    }
+
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, #6aaa58, transparent);
+      margin: 0 auto 12px;
+    }
+
+    .header p {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px; color: #8a9e78;
+      font-weight: 300; line-height: 1.5;
+    }
+
+    /* FORM */
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: #5a7848; margin-bottom: 7px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .required-star { color: #c07b4a; font-size: 16px; line-height: 1; }
+
+    .badge-optional {
+      font-size: 10px; color: #aabf95; font-weight: 400;
+      background: #f0f7e8; padding: 2px 7px; border-radius: 20px;
+      text-transform: none; letter-spacing: 0;
+    }
+
+    .input-wrapper { position: relative; }
+
+    .input-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); font-size: 16px;
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+      width: 100%; padding: 14px 16px 14px 46px;
+      border: 1.5px solid #c8ddb8; border-radius: 12px;
+      background: rgba(255,255,255,0.85);
+      font-size: 15px; font-family: 'Lato', sans-serif;
+      color: #4a5c3a; transition: all 0.3s ease;
+      outline: none;
+    }
+
+    textarea {
+      padding-left: 16px;
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #6aaa58;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(106,170,88,0.15);
+    }
+
+    input::placeholder, textarea::placeholder { color: #aabf95; }
+
+    input.error { border-color: #d4845a; background: #fff8f5; }
+    input.error:focus { box-shadow: 0 0 0 3px rgba(212,132,90,0.15); }
+
+    .error-msg {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; color: #c07b4a;
+      margin-top: 5px; display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* BUTTON */
+    .submit-btn {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #6aaa58 0%, #4d8c40 100%);
+      color: white; border: none; border-radius: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 700; letter-spacing: 0.5px;
+      cursor: pointer; transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(77,140,64,0.35);
+      position: relative; overflow: hidden;
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(77,140,64,0.45);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .form-note {
+      text-align: center;
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; color: #aabf95;
+      margin-top: 12px;
+    }
+
+    /* SUCCESS */
+    .success-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 52px 44px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(74,92,58,0.18);
+      border: 1px solid rgba(200,221,184,0.6);
+      display: none;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .success-card .emoji { font-size: 64px; margin-bottom: 16px; }
+
+    .success-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: #3d6b30; margin-bottom: 10px;
+    }
+
+    .success-card .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-style: italic;
+      color: #7a9e4e; margin-bottom: 20px;
+    }
+
+    .success-card .message {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px; color: #8a9e78;
+      line-height: 1.7; margin-bottom: 28px;
+    }
+
+    .success-card .message strong { color: #5a7848; }
+
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid #6aaa58;
+      color: #6aaa58;
+      padding: 12px 28px; border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .reset-btn:hover { background: #6aaa58; color: white; }
+
+    /* ERROR BANNER */
+    .error-banner {
+      background: #fff3f0;
+      border: 1.5px solid #d4845a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      color: #c07b4a;
+      text-align: center;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .error-banner.visible { display: block; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      body { padding: 20px 16px; }
+      .card { padding: 36px 28px; }
+      .success-card { padding: 40px 28px; }
+      .header h1 { font-size: 23px; }
+      .header h2 { font-size: 19px; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; align-items: flex-start; }
+      .card { padding: 28px 18px; border-radius: 18px; }
+      .success-card { padding: 36px 18px; border-radius: 18px; }
+      .header h1 { font-size: 20px; }
+      .header h2 { font-size: 17px; }
+      .leaf-icon { font-size: 34px; }
+      .submit-btn { font-size: 15px; padding: 14px; }
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      textarea { font-size: 16px; } /* evita zoom en iOS */
+    }
+
+    @media (min-width: 1024px) {
+      .card { padding: 52px 52px; max-width: 560px; }
+      .header h1 { font-size: 30px; }
+      .header h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FORM CARD -->
+  <div class="card" id="formCard">
+    <div class="header">
+      <div class="leaf-icon">🌿</div>
+      <h1>Regístrate a la</h1>
+      <h2>Familia Activa lo Natural</h2>
+      <div class="divider"></div>
+      <p>Únete a nuestra familia y disfruta de lo mejor del yogurt natural</p>
+    </div>
+
+    <!-- Banner de error de red -->
+    <div class="error-banner" id="errorBanner">
+      ⚠️ Ocurrió un error al guardar el registro. Por favor intenta de nuevo.
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">
+        Nombre y Apellido
+        <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="input-icon">👤</span>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. María González" autocomplete="name" />
+      </div>
+      <p class="error-msg" id="err-nombre">⚠️ El nombre es requerido</p>
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">
+        Teléfono
+        <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="input-icon">📱</span>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ej. +57 300 123 4567" autocomplete="tel" />
+      </div>
+      <p class="error-msg" id="err-telefono">⚠️ Ingresa un teléfono válido</p>
+    </div>
+
+    <div class="form-group">
+      <label for="correo">
+        Correo Electrónico
+        <span class="badge-optional">Opcional</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="input-icon">✉️</span>
+        <input type="email" id="correo" name="correo" placeholder="Ej. maria@email.com" autocomplete="email" />
+      </div>
+      <p class="error-msg" id="err-correo">⚠️ Ingresa un correo válido</p>
+    </div>
+
+    <div class="form-group">
+      <label for="observaciones">
+        Observaciones
+        <span class="badge-optional">Opcional</span>
+      </label>
+      <textarea id="observaciones" name="observaciones" rows="3"
+        placeholder="¿Tienes alguna preferencia, consulta o comentario especial para nosotros?"></textarea>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+      <span class="spinner" id="spinner"></span>
+      <span id="btnText">🌱 Unirme a la Familia</span>
+    </button>
+    <p class="form-note">* Campos obligatorios · Tu información está segura con nosotros</p>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="success-card" id="successCard">
+    <div class="emoji">🎉</div>
+    <h2>¡Bienvenido/a!</h2>
+    <p class="subtitle">Ya eres parte de la Familia Activa lo Natural 🌿</p>
+    <p class="message">
+      Hola, <strong id="successName"></strong>. Pronto nos pondremos en contacto contigo
+      para compartir todo lo bueno que tenemos para ti.
+    </p>
+    <button class="reset-btn" onclick="handleReset()">Registrar otro</button>
+  </div>
+
+  <script>
+    // ============================================================
+    // ⬇️  PEGA AQUÍ LA URL DE TU WEB APP (Apps Script)
+    // ============================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwD3Jqk3hzbR8fxK0s9mx0eJmW_v_Z3_SoX-4i6AuYiURQXFobrWGiaHqTpZ_f9QCqN/exec";
+    // ============================================================
+
+    async function handleSubmit() {
+      let valid = true;
+
+      const nombre    = document.getElementById('nombre');
+      const telefono  = document.getElementById('telefono');
+      const correo    = document.getElementById('correo');
+      const obs       = document.getElementById('observaciones');
+      const banner    = document.getElementById('errorBanner');
+      const btn       = document.getElementById('submitBtn');
+      const spinner   = document.getElementById('spinner');
+      const btnText   = document.getElementById('btnText');
+
+      // Reset errores
+      ['nombre','telefono','correo'].forEach(id => {
+        document.getElementById(id).classList.remove('error');
+        document.getElementById('err-' + id).classList.remove('visible');
+      });
+      banner.classList.remove('visible');
+
+      // Validar Nombre
+      if (!nombre.value.trim()) {
+        nombre.classList.add('error');
+        document.getElementById('err-nombre').classList.add('visible');
+        valid = false;
+      }
+
+      // Validar Teléfono
+      const telRegex = /^\+?[\d\s\-()\u00B7]{7,}$/;
+      if (!telefono.value.trim() || !telRegex.test(telefono.value.trim())) {
+        telefono.classList.add('error');
+        document.getElementById('err-telefono').textContent =
+          !telefono.value.trim() ? '⚠️ El teléfono es requerido' : '⚠️ Ingresa un teléfono válido';
+        document.getElementById('err-telefono').classList.add('visible');
+        valid = false;
+      }
+
+      // Validar Correo (solo si tiene valor)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (correo.value.trim() && !emailRegex.test(correo.value.trim())) {
+        correo.classList.add('error');
+        document.getElementById('err-correo').classList.add('visible');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Mostrar loading
+      btn.disabled = true;
+      spinner.style.display = 'block';
+      btnText.textContent = 'Guardando...';
+
+      const payload = {
+        nombre:        nombre.value.trim(),
+        telefono:      telefono.value.trim(),
+        correo:        correo.value.trim(),
+        observaciones: obs.value.trim()
+      };
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',   // Apps Script requiere no-cors
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        // Con no-cors la respuesta es "opaque", asumimos éxito si no hubo excepción
+        showSuccess(payload.nombre);
+
+      } catch (error) {
+        console.error('Error al enviar:', error);
+        banner.classList.add('visible');
+        btn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = '🌱 Unirme a la Familia';
+      }
+    }
+
+    function showSuccess(name) {
+      document.getElementById('successName').textContent = name;
+      document.getElementById('formCard').style.display = 'none';
+      const sc = document.getElementById('successCard');
+      sc.style.display = 'block';
+    }
+
+    function handleReset() {
+      ['nombre','telefono','correo'].forEach(id => {
+        document.getElementById(id).value = '';
+        document.getElementById(id).classList.remove('error');
+        document.getElementById('err-' + id).classList.remove('visible');
+      });
+      document.getElementById('observaciones').value = '';
+      document.getElementById('errorBanner').classList.remove('visible');
+
+      const btn    = document.getElementById('submitBtn');
+      const spinner = document.getElementById('spinner');
+      const btnText = document.getElementById('btnText');
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = '🌱 Unirme a la Familia';
+
+      document.getElementById('successCard').style.display = 'none';
+      document.getElementById('formCard').style.display = 'block';
+    }
+
+    // Limpiar error al escribir
+    ['nombre','telefono','correo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function () {
+        this.classList.remove('error');
+        document.getElementById('err-' + id).classList.remove('visible');
+      });
+    });
+  </script>
+</body>
+</html>
